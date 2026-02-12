@@ -1,0 +1,17 @@
+# Env and local
+.env
+.env.local
+*.db
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.next/
+out/
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+*.log
