@@ -32,11 +32,14 @@ export default function StudentFaceRegisterPage() {
       .finally(() => setLoading(false));
   }, [id]);
 
-  async function handleCapture(blob: Blob) {
+  async function handleCapture(blob: Blob | Blob[]) {
     if (!student) return;
+    // Face registration uses single-frame capture; take the first if an array arrives.
+    const single = Array.isArray(blob) ? blob[0] : blob;
+    if (!single) return;
     setStatus("loading");
     setMessage("");
-    const file = new File([blob], "face.jpg", { type: "image/jpeg" });
+    const file = new File([single], "face.jpg", { type: "image/jpeg" });
     try {
       await registerFace(student.student_id, file);
       setMessage("Face registered successfully.");

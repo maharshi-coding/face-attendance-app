@@ -165,3 +165,11 @@ export interface AttendanceRecord {
   marked_at: string;
   status: string;
 }
+
+export interface MarkAttendanceResult {
+  attendance_id: number;
+  student_id: string;
+  marked_at: string;
+  status: string;
+  already_marked: boolean;
+}
