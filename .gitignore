@@ -9,9 +9,20 @@ venv/
 node_modules/
 .next/
 out/
+*.tsbuildinfo
 
 # IDE and OS
 .idea/
 .vscode/
 .DS_Store
 *.log
+
+# Secrets / keys — never commit private keys or credentials
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+account2
+account2.pub
+*_ed25519
+*_rsa

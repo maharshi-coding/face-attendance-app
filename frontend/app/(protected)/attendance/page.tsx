@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { Suspense, useState, useCallback, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { WebcamCapture } from "@/components/webcam-capture";
 import { recognizeFace, markAttendance } from "@/lib/api";
 
-export default function AttendanceCapturePage() {
+function AttendanceCapture() {
   const searchParams = useSearchParams();
   const selectedStudentIdFromUrl = searchParams.get("student_id") || "";
   const [selectedStudentId, setSelectedStudentId] = useState<string>("");
@@ -123,5 +123,14 @@ export default function AttendanceCapturePage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function AttendanceCapturePage() {
+  // useSearchParams() requires a Suspense boundary for Next.js static prerendering.
+  return (
+    <Suspense fallback={<div className="py-12 text-center text-muted-foreground">Loading…</div>}>
+      <AttendanceCapture />
+    </Suspense>
   );
 }
